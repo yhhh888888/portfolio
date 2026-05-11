@@ -3,17 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yash Portfolio</title>
+  <title>Yash Dixit - Security & Development Expert</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
     :root {
-      --bg: #050816;
+      --bg: #0a0e27;
+      --bg-dark: #050816;
       --surface: rgba(16, 25, 52, 0.75);
       --surface-strong: rgba(20, 35, 75, 0.95);
       --text: #e5e7eb;
+      --text-light: #cbd5e1;
       --accent: #7c3aed;
       --accent-soft: #8b5cf6;
+      --accent-bright: #a78bfa;
+      --accent-secondary: #06b6d4;
+      --accent-danger: #ef4444;
+      --accent-success: #10b981;
       --border: rgba(255, 255, 255, 0.08);
       --shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 50px 120px rgba(0, 0, 0, 0.5);
     }
 
     * {
@@ -28,21 +38,154 @@
 
     body {
       min-height: 100vh;
-      font-family: Inter, Arial, sans-serif;
-      background: radial-gradient(circle at top left, rgba(124, 58, 237, 0.22), transparent 28%),
-                  radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.16), transparent 24%),
-                  linear-gradient(180deg, #02040c 0%, #050816 100%);
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.25), transparent 50%),
+                  radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.15), transparent 50%),
+                  linear-gradient(180deg, #0a0e27 0%, #050816 100%);
       color: var(--text);
       overflow-x: hidden;
       line-height: 1.6;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(124, 58, 237, 0.4), 0 0 40px rgba(124, 58, 237, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(124, 58, 237, 0.6), 0 0 60px rgba(124, 58, 237, 0.3);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Side Navigation */
+    .side-nav {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .nav-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .nav-btn:hover {
+      transform: scale(1.15) translateX(-10px);
+      box-shadow: 0 15px 50px rgba(124, 58, 237, 0.5);
+      animation: glowPulse 1.5s ease-in-out infinite;
+    }
+
+    .nav-btn:hover::before {
+      left: 100%;
+    }
+
+    .nav-tooltip {
+      position: absolute;
+      right: 70px;
+      background: rgba(0, 0, 0, 0.9);
+      color: var(--accent-bright);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      border: 1px solid var(--border);
+    }
+
+    .nav-btn:hover .nav-tooltip {
+      opacity: 1;
     }
 
     .page {
       width: min(1200px, 100%);
       margin: auto;
       padding: 48px 24px 80px;
+      animation: slideInRight 0.8s ease-out;
     }
 
+    /* Hero Section */
     .hero {
       min-height: 100vh;
       display: grid;
@@ -52,25 +195,35 @@
 
     .hero-card {
       width: min(980px, 100%);
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(9, 15, 30, 0.92));
-      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(9, 15, 30, 0.93));
+      border: 1.5px solid var(--border);
       border-radius: 32px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-lg);
       overflow: hidden;
       position: relative;
       perspective: 1200px;
       transform-style: preserve-3d;
-      padding: 42px;
+      padding: 48px;
       backdrop-filter: blur(16px);
+      animation: fadeInUp 0.9s ease-out;
     }
 
     .hero-card::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.18), transparent 28%),
-                  radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.16), transparent 26%);
+      background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.2), transparent 28%),
+                  radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.15), transparent 26%);
       pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
     }
 
     .hero-title {
@@ -78,104 +231,138 @@
       z-index: 1;
       text-align: left;
       max-width: 760px;
-      margin-bottom: 24px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(6, 182, 212, 0.2));
+      border: 1.5px solid rgba(124, 58, 237, 0.4);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      color: var(--accent-bright);
+      backdrop-filter: blur(10px);
+      margin-bottom: 20px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      animation: slideDown 0.6s ease-out;
     }
 
     .hero-title h1 {
       font-size: clamp(3rem, 5vw, 4.8rem);
       letter-spacing: -0.04em;
       margin-bottom: 18px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f8fafc, var(--accent-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInUp 0.9s ease-out 0.1s both;
     }
 
     .hero-title p {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       max-width: 720px;
-      color: #cbd5e1;
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 28px;
+      animation: fadeInUp 0.9s ease-out 0.2s both;
     }
 
     .hero-badges {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin: 32px 0;
+      margin: 28px 0;
       align-items: center;
     }
 
     .badge {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 999px;
       padding: 10px 16px;
-      font-size: 0.95rem;
-      color: #f8fafc;
+      font-size: 0.9rem;
+      color: #e2e8f0;
       backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      animation: fadeInUp 0.9s ease-out 0.3s both;
+    }
+
+    .badge:hover {
+      border-color: var(--accent);
+      background: rgba(124, 58, 237, 0.15);
+      transform: translateY(-2px);
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
       align-items: center;
+      animation: fadeInUp 0.9s ease-out 0.4s both;
     }
 
-    .btn,
-    .btn-secondary {
+    .btn, .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 10px;
       border-radius: 999px;
-      padding: 14px 28px;
-      font-weight: 600;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-      border: 1px solid transparent;
+      padding: 16px 32px;
+      font-weight: 700;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 1.5px solid transparent;
       text-decoration: none;
       color: var(--text);
-      min-height: 52px;
+      min-height: 54px;
+      font-size: 0.95rem;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
     }
 
     .btn {
-      background: linear-gradient(135deg, #8b5cf6, #38bdf8);
-      box-shadow: 0 20px 40px rgba(56, 189, 248, 0.18);
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      box-shadow: 0 20px 50px rgba(124, 58, 237, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(148, 163, 184, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(124, 58, 237, 0.3);
     }
 
-    .btn:hover,
-    .btn-secondary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 24px 48px rgba(56, 189, 248, 0.24);
+    .btn:hover, .btn-secondary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 70px rgba(124, 58, 237, 0.4);
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
-      align-items: center;
-      position: relative;
-      z-index: 1;
+    .btn:active {
+      transform: translateY(-2px);
     }
 
     .hero-visual {
       transform-style: preserve-3d;
       will-change: transform;
-      min-height: 360px;
+      min-height: 400px;
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(10, 15, 27, 0.85));
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(124, 58, 237, 0.2);
       border-radius: 28px;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05), 0 24px 80px rgba(0, 0, 0, 0.26);
-      padding: 28px;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08), 0 24px 80px rgba(0, 0, 0, 0.26);
+      padding: 32px;
+      backdrop-filter: blur(10px);
+      animation: fadeInUp 0.9s ease-out 0.2s both;
     }
 
     .hero-visual h3 {
-      margin-bottom: 16px;
-      color: #dbeafe;
-      font-size: 1.15rem;
+      margin-bottom: 24px;
+      color: var(--accent-bright);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
     }
 
-    .hero-visual .stats {
+    .stats {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
@@ -183,118 +370,325 @@
 
     .stat-card {
       background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 22px;
-      padding: 20px;
+      border: 1.5px solid rgba(124, 58, 237, 0.15);
+      border-radius: 18px;
+      padding: 22px;
       color: #e2e8f0;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
-      transition: transform 0.35s ease;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
     .stat-card:hover {
-      transform: translateY(-6px) rotateX(2deg) rotateY(2deg);
+      transform: translateY(-8px) rotateX(5deg);
+      border-color: var(--accent);
+      box-shadow: 0 30px 60px rgba(124, 58, 237, 0.25);
+    }
+
+    .stat-card:hover::before {
+      opacity: 1;
     }
 
     .stat-card h4 {
-      font-size: 1.8rem;
+      font-size: 2rem;
       margin-bottom: 8px;
-      color: #f8fafc;
+      color: var(--accent-bright);
+      font-weight: 800;
+    }
+
+    .stat-card p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.5;
     }
 
     .section {
-      margin-top: 72px;
-      padding: 0 10px;
+      margin-top: 80px;
+      padding: 60px 20px;
+      border-radius: 32px;
+      position: relative;
+      animation: fadeInUp 0.9s ease-out;
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(124, 58, 237, 0.08), transparent 50%),
+                  radial-gradient(circle at bottom right, rgba(6, 182, 212, 0.06), transparent 50%);
+      border-radius: 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .section > * {
+      position: relative;
+      z-index: 1;
     }
 
     .section h2 {
-      font-size: clamp(2rem, 3vw, 2.8rem);
-      margin-bottom: 18px;
+      font-size: clamp(2rem, 3vw, 3.2rem);
+      margin-bottom: 16px;
       letter-spacing: -0.03em;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f8fafc, var(--accent-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .section p {
-      max-width: 760px;
-      color: #cbd5e1;
-      margin-bottom: 26px;
+      max-width: 800px;
+      color: var(--text-light);
+      margin-bottom: 40px;
+      font-size: 1.05rem;
+      line-height: 1.8;
     }
 
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      margin-bottom: 40px;
     }
 
     .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(20, 30, 50, 0.6));
+      border: 1.5px solid rgba(124, 58, 237, 0.15);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       overflow: hidden;
+      position: relative;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.3), transparent);
+      border-radius: 50%;
+      opacity: 0;
+      transition: all 0.5s ease;
     }
 
     .feature-card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(124, 58, 237, 0.35);
+      transform: translateY(-12px) rotateX(5deg);
+      border-color: var(--accent);
+      box-shadow: 0 30px 70px rgba(124, 58, 237, 0.3);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+      top: 0;
+      right: 0;
+    }
+
+    .feature-card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .feature-card h3 {
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       color: #f8fafc;
+      font-size: 1.2rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 2;
     }
 
     .feature-card p {
-      color: #cbd5e1;
+      color: var(--text-light);
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      line-height: 1.6;
     }
 
-    .skills-list {
+    .tools-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
 
-    .skill-pill {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      padding: 12px 18px;
-      color: #f8fafc;
-      font-weight: 600;
-      white-space: nowrap;
+    .tool-badge {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(6, 182, 212, 0.1));
+      border: 1.5px solid rgba(124, 58, 237, 0.3);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tool-badge::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .tool-badge:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-bright);
+      box-shadow: 0 15px 40px rgba(124, 58, 237, 0.25);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(6, 182, 212, 0.15));
+    }
+
+    .tool-badge:hover::before {
+      opacity: 1;
+    }
+
+    .tool-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .tool-name {
+      font-weight: 700;
+      color: var(--accent-bright);
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .tool-type {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-top: 4px;
+      opacity: 0.8;
     }
 
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
     }
 
     .project-card {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 26px;
-      padding: 26px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(20, 30, 50, 0.7));
+      border: 1.5px solid rgba(124, 58, 237, 0.15);
+      border-radius: 24px;
+      padding: 32px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
-      transition: transform 0.3s ease;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      right: 0;
+      height: 200%;
+      background: linear-gradient(180deg, rgba(124, 58, 237, 0.15), transparent);
+      opacity: 0;
+      transition: all 0.5s ease;
     }
 
     .project-card:hover {
-      transform: translateY(-8px);
+      transform: translateY(-12px);
+      border-color: var(--accent);
+      box-shadow: 0 40px 80px rgba(124, 58, 237, 0.3);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+      top: -50%;
+    }
+
+    .project-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: white;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+      letter-spacing: 0.5px;
     }
 
     .project-card h3 {
       margin-bottom: 12px;
       color: #f8fafc;
+      font-size: 1.25rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 2;
     }
 
     .project-card p {
-      color: #cbd5e1;
+      color: var(--text-light);
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
+      line-height: 1.6;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tech-tag {
+      background: rgba(124, 58, 237, 0.15);
+      color: var(--accent-bright);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
     }
 
     @media (max-width: 900px) {
       .hero-grid {
         grid-template-columns: 1fr;
+      }
+
+      .side-nav {
+        right: 15px;
+      }
+
+      .nav-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
       }
     }
 
@@ -305,53 +699,114 @@
 
       .hero-actions {
         flex-direction: column;
+        width: 100%;
+      }
+
+      .btn, .btn-secondary {
+        width: 100%;
       }
 
       .hero-badges {
-        justify-content: center;
+        justify-content: flex-start;
+      }
+
+      .side-nav {
+        right: 10px;
+        top: auto;
+        bottom: 20px;
+        flex-direction: row;
+        gap: 10px;
+      }
+
+      .nav-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 16px;
+      }
+
+      .nav-tooltip {
+        display: none;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
+  <!-- Side Navigation -->
+  <div class="side-nav">
+    <button class="nav-btn" onclick="document.getElementById('hero').scrollIntoView({behavior: 'smooth'});" title="Home">
+      <span class="nav-tooltip">Home</span>
+      <i class="fas fa-home"></i>
+    </button>
+    <button class="nav-btn" onclick="document.getElementById('expertise').scrollIntoView({behavior: 'smooth'});" title="Expertise">
+      <span class="nav-tooltip">Expertise</span>
+      <i class="fas fa-code"></i>
+    </button>
+    <button class="nav-btn" onclick="document.getElementById('tools').scrollIntoView({behavior: 'smooth'});" title="Tools">
+      <span class="nav-tooltip">Tools</span>
+      <i class="fas fa-toolbox"></i>
+    </button>
+    <button class="nav-btn" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'});" title="Projects">
+      <span class="nav-tooltip">Projects</span>
+      <i class="fas fa-folder"></i>
+    </button>
+    <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'});" title="Contact">
+      <span class="nav-tooltip">Contact</span>
+      <i class="fas fa-envelope"></i>
+    </button>
+  </div>
+
   <main class="page">
-    <section class="hero">
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
       <div class="hero-card" id="hero-card">
         <div class="hero-grid">
           <div class="hero-title">
-            <span class="badge">Cybersecurity & Programming</span>
+            <div class="hero-badge">🚀 Security & Development Expert</div>
             <h1>Yash Dixit</h1>
-            <p>Building secure digital experiences with premium design, attack-resistant systems, and modern web development. I merge cybersecurity strategy with clean code to deliver trusted solutions.</p>
+            <p>Passionate cybersecurity professional specializing in penetration testing, secure architecture, and full-stack development. Transforming security challenges into scalable solutions with code, strategy, and innovation.</p>
             <div class="hero-badges">
-              <div class="badge">Security Research</div>
-              <div class="badge">Secure Web Apps</div>
               <div class="badge">Penetration Testing</div>
-              <div class="badge">Automation & Scripting</div>
+              <div class="badge">Web Security</div>
+              <div class="badge">Full-Stack Dev</div>
+              <div class="badge">Security Architecture</div>
+              <div class="badge">Threat Analysis</div>
             </div>
             <div class="hero-actions">
-              <button id="view-projects" class="btn">Explore Features</button>
-              <a href="https://yhhh888888.github.io/portfolio/" class="btn-secondary">Visit Live Site</a>
+              <button id="explore-btn" class="btn">
+                <i class="fas fa-arrow-down"></i> Explore
+              </button>
+              <a href="#projects" class="btn-secondary">
+                <i class="fas fa-briefcase"></i> Projects
+              </a>
             </div>
           </div>
 
           <div class="hero-visual" id="visual-card">
-            <h3>Secure system dashboard</h3>
+            <h3>⚡ Security Stats</h3>
             <div class="stats">
               <div class="stat-card">
-                <h4>24/7</h4>
-                <p>Real-time attack monitoring and alerting.</p>
+                <h4>100+</h4>
+                <p>Vulnerabilities Discovered & Fixed</p>
+              </div>
+              <div class="stat-card">
+                <h4>50+</h4>
+                <p>Projects Delivered Securely</p>
               </div>
               <div class="stat-card">
                 <h4>99.9%</h4>
-                <p>Availability and reliability for production systems.</p>
+                <p>System Uptime & Reliability</p>
               </div>
               <div class="stat-card">
-                <h4>Automation</h4>
-                <p>Scripting, auditing, and repeatable security checks.</p>
-              </div>
-              <div class="stat-card">
-                <h4>Compliance</h4>
-                <p>Secure coding best practices and data protection.</p>
+                <h4>25+</h4>
+                <p>Security Tools Mastered</p>
               </div>
             </div>
           </div>
@@ -359,91 +814,344 @@
       </div>
     </section>
 
-    <section class="section" id="skills">
-      <h2>Cybersecurity & Programming Skills</h2>
-      <p>My expertise spans core security capabilities and the programming tools needed to build resilient systems.</p>
+    <!-- Expertise Section -->
+    <section class="section" id="expertise">
+      <h2>🎯 Core Expertise</h2>
+      <p>Deep knowledge across cybersecurity domains, web technologies, and software engineering. Every skill is battle-tested and production-hardened.</p>
       <div class="cards">
         <div class="feature-card">
+          <div class="feature-card-icon"><i class="fas fa-lock"></i></div>
+          <h3>Penetration Testing</h3>
+          <p>Comprehensive security audits, vulnerability assessment, exploitation techniques, and detailed remediation reports for enterprise systems.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Secure Architecture</h3>
+          <p>Design and implement secure infrastructure, hardened networks, and defense-in-depth strategies to protect against evolving threats.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon"><i class="fas fa-bug"></i></div>
           <h3>Threat Analysis</h3>
-          <p>Threat modeling, attack surface reduction, vulnerability discovery, and remediation planning for modern applications.</p>
+          <p>Advanced threat modeling, attack surface analysis, risk assessment, and proactive threat hunting to stay ahead of adversaries.</p>
         </div>
         <div class="feature-card">
+          <div class="feature-card-icon"><i class="fas fa-code"></i></div>
           <h3>Secure Development</h3>
-          <p>Secure coding, code review, dependency hardening, and continuous security integration for safe deployments.</p>
+          <p>Secure coding practices, OWASP compliance, code review, dependency management, and secure CI/CD pipeline implementation.</p>
         </div>
         <div class="feature-card">
-          <h3>Incident Response</h3>
-          <p>Rapid diagnosis, containment, and recovery guidance for security incidents with clear remediation actions.</p>
+          <div class="feature-card-icon"><i class="fas fa-globe"></i></div>
+          <h3>Web Development</h3>
+          <p>Modern web technologies, responsive design, API security, frontend optimization, and full-stack secure application development.</p>
         </div>
-      </div>
-      <div class="skills-list" style="margin-top: 28px;">
-        <div class="skill-pill">HTML & CSS</div>
-        <div class="skill-pill">JavaScript</div>
-        <div class="skill-pill">Python</div>
-        <div class="skill-pill">Network Security</div>
-        <div class="skill-pill">Penetration Testing</div>
-        <div class="skill-pill">Secure Architecture</div>
-        <div class="skill-pill">Linux / Bash</div>
-        <div class="skill-pill">Automation & Scripting</div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>What I Build</h2>
-      <p>Premium, unique solutions that express my full cybersecurity and programming capabilities through modern UI, secure logic, and user-first thinking.</p>
-      <div class="projects-grid">
-        <div class="project-card">
-          <h3>Secure Portfolio Landing</h3>
-          <p>A polished web presence that demonstrates trust, strong security posture, and crisp visual design.</p>
-        </div>
-        <div class="project-card">
-          <h3>Threat Monitoring Dashboard</h3>
-          <p>Interactive monitoring and response tools for suspicious activity, network events, and alert tracking.</p>
-        </div>
-        <div class="project-card">
-          <h3>Automation Scripts</h3>
-          <p>Powerful automation for scanning, auditing, and repeatable security workflows across systems.</p>
+        <div class="feature-card">
+          <div class="feature-card-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>App Development</h3>
+          <p>Cross-platform mobile development, native apps, secure authentication, data protection, and performance optimization.</p>
         </div>
       </div>
     </section>
 
+    <!-- Tools & Technologies Section -->
+    <section class="section" id="tools">
+      <h2>🔧 Tools & Technologies Mastered</h2>
+      <p>Expert proficiency with the industry's leading security and development tools. Hands-on experience in both offensive and defensive operations.</p>
+
+      <h3 style="margin-top: 40px; margin-bottom: 20px; font-size: 1.4rem; color: var(--accent-bright);">🎯 Penetration Testing & Hacking</h3>
+      <div class="tools-grid">
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-network-wired"></i></span>
+          <div class="tool-name">Wireshark</div>
+          <div class="tool-type">Network Analysis</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-fire"></i></span>
+          <div class="tool-name">Burp Suite</div>
+          <div class="tool-type">Web Testing</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-radar"></i></span>
+          <div class="tool-name">Metasploit</div>
+          <div class="tool-type">Exploitation</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-map"></i></span>
+          <div class="tool-name">Nmap</div>
+          <div class="tool-type">Port Scanning</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-key"></i></span>
+          <div class="tool-name">Hashcat</div>
+          <div class="tool-type">Password Cracking</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-wifi"></i></span>
+          <div class="tool-name">Aircrack-ng</div>
+          <div class="tool-type">Wireless Testing</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-cube"></i></span>
+          <div class="tool-name">Ghidra</div>
+          <div class="tool-type">Reverse Engineering</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-layer-group"></i></span>
+          <div class="tool-name">SQLMap</div>
+          <div class="tool-type">SQL Injection</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-terminal"></i></span>
+          <div class="tool-name">Kali Linux</div>
+          <div class="tool-type">Penetration OS</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-search"></i></span>
+          <div class="tool-name">Shodan</div>
+          <div class="tool-type">Device Search</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-certificate"></i></span>
+          <div class="tool-name">Hydra</div>
+          <div class="tool-type">Credential Attack</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-skull"></i></span>
+          <div class="tool-name">Nikto</div>
+          <div class="tool-type">Web Scanner</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 40px; margin-bottom: 20px; font-size: 1.4rem; color: var(--accent-secondary);">💻 Development & Programming</h3>
+      <div class="tools-grid">
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fab fa-python"></i></span>
+          <div class="tool-name">Python</div>
+          <div class="tool-type">Scripting & Automation</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fab fa-js"></i></span>
+          <div class="tool-name">JavaScript</div>
+          <div class="tool-type">Web Development</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fab fa-html5"></i></span>
+          <div class="tool-name">HTML & CSS</div>
+          <div class="tool-type">Frontend Design</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fab fa-react"></i></span>
+          <div class="tool-name">React</div>
+          <div class="tool-type">UI Framework</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fab fa-node"></i></span>
+          <div class="tool-name">Node.js</div>
+          <div class="tool-type">Backend Runtime</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-database"></i></span>
+          <div class="tool-name">SQL & NoSQL</div>
+          <div class="tool-type">Database Management</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fab fa-git"></i></span>
+          <div class="tool-name">Git & GitHub</div>
+          <div class="tool-type">Version Control</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fab fa-docker"></i></span>
+          <div class="tool-name">Docker</div>
+          <div class="tool-type">Containerization</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-cube"></i></span>
+          <div class="tool-name">REST APIs</div>
+          <div class="tool-type">API Development</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-tools"></i></span>
+          <div class="tool-name">VS Code</div>
+          <div class="tool-type">Code Editor</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-check"></i></span>
+          <div class="tool-name">Testing</div>
+          <div class="tool-type">Jest, Cypress, Unit Tests</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-rocket"></i></span>
+          <div class="tool-name">Deployment</div>
+          <div class="tool-type">AWS, Heroku, Netlify</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 40px; margin-bottom: 20px; font-size: 1.4rem; color: var(--accent-success);">🔐 Security & Infrastructure</h3>
+      <div class="tools-grid">
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-lock"></i></span>
+          <div class="tool-name">SSL/TLS</div>
+          <div class="tool-type">Encryption Protocols</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-shield-alt"></i></span>
+          <div class="tool-name">Firewalls</div>
+          <div class="tool-type">Network Protection</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-terminal"></i></span>
+          <div class="tool-name">Linux/Bash</div>
+          <div class="tool-type">System Administration</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-eye"></i></span>
+          <div class="tool-name">SIEM</div>
+          <div class="tool-type">Security Monitoring</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-cloud"></i></span>
+          <div class="tool-name">Cloud Security</div>
+          <div class="tool-type">AWS, Azure, GCP</div>
+        </div>
+        <div class="tool-badge">
+          <span class="tool-icon"><i class="fas fa-clipboard-list"></i></span>
+          <div class="tool-name">Compliance</div>
+          <div class="tool-type">OWASP, ISO, GDPR</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
     <section class="section" id="projects">
-      <h2>Featured Projects</h2>
-      <p>Examples of the premium work and security-first features that set your portfolio apart.</p>
+      <h2>💼 Featured Projects</h2>
+      <p>Showcasing the intersection of security expertise and creative development. Each project demonstrates real-world problem-solving with a focus on performance, security, and user experience.</p>
       <div class="projects-grid">
         <div class="project-card">
-          <h3>Portfolio Website</h3>
-          <p>A dynamic personal website with modern layout, smooth transitions, and an eye-catching premium feel.</p>
+          <div class="project-badge">Security</div>
+          <h3>Penetration Testing Report Portal</h3>
+          <p>Automated reporting dashboard for penetration test findings, with vulnerability tracking, remediation timelines, and real-time alerts. Includes role-based access and compliance metrics.</p>
+          <div class="tech-list">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">Docker</span>
+          </div>
         </div>
         <div class="project-card">
-          <h3>Security Dashboard</h3>
-          <p>A concept dashboard for tracking vulnerability status, threat signals, and incident response details.</p>
+          <div class="project-badge">Web Development</div>
+          <h3>Secure Authentication System</h3>
+          <p>Enterprise-grade authentication with multi-factor auth, OAuth 2.0 integration, and advanced security features. Implements OWASP best practices with rate limiting and CSRF protection.</p>
+          <div class="tech-list">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">JWT</span>
+            <span class="tech-tag">Encryption</span>
+            <span class="tech-tag">Security</span>
+          </div>
         </div>
+        <div class="project-card">
+          <div class="project-badge">Development</div>
+          <h3>Network Traffic Analyzer</h3>
+          <p>Real-time network packet analysis tool with protocol detection, anomaly identification, and threat intelligence integration. Exports actionable security insights.</p>
+          <div class="tech-list">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Scapy</span>
+            <span class="tech-tag">Data Visualization</span>
+            <span class="tech-tag">AI</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-badge">Full-Stack</div>
+          <h3>Vulnerability Database Platform</h3>
+          <p>Centralized vulnerability management system with automated scanning, impact assessment, and patch tracking. Real-time notifications and compliance reporting built-in.</p>
+          <div class="tech-list">
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">GraphQL</span>
+            <span class="tech-tag">MongoDB</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-badge">Mobile</div>
+          <h3>Secure Password Manager</h3>
+          <p>Zero-knowledge password management app with end-to-end encryption, biometric authentication, and secure cloud sync. Built with security as the foundation.</p>
+          <div class="tech-list">
+            <span class="tech-tag">React Native</span>
+            <span class="tech-tag">Encryption</span>
+            <span class="tech-tag">Mobile Sec</span>
+            <span class="tech-tag">AWS</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-badge">Automation</div>
+          <h3>Security Audit Automation Suite</h3>
+          <p>Comprehensive automation tool that performs continuous security audits, generates detailed reports, and manages remediation workflows. Saves 80+ hours per audit cycle.</p>
+          <div class="tech-list">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Bash</span>
+            <span class="tech-tag">CI/CD</span>
+            <span class="tech-tag">Automation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <h2>📬 Let's Connect</h2>
+      <p>Ready to discuss your security needs, collaborate on projects, or explore new opportunities? Feel free to reach out through any of these channels.</p>
+      <div class="hero-actions" style="margin-top: 40px;">
+        <a href="mailto:yashdixit@example.com" class="btn">
+          <i class="fas fa-envelope"></i> Email Me
+        </a>
+        <a href="https://github.com" class="btn-secondary" target="_blank">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+        <a href="https://linkedin.com" class="btn-secondary" target="_blank">
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
       </div>
     </section>
   </main>
 
   <script>
-    const viewProjects = document.getElementById('view-projects');
-    const projectsSection = document.getElementById('projects');
-    const visualCard = document.getElementById('visual-card');
+    // Hero Card 3D effect
     const heroCard = document.getElementById('hero-card');
-
-    viewProjects.addEventListener('click', () => {
-      projectsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    const visualCard = document.getElementById('visual-card');
 
     document.addEventListener('mousemove', (event) => {
       const rect = heroCard.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width - 0.5;
       const y = (event.clientY - rect.top) / rect.height - 0.5;
-      heroCard.style.transform = `rotateY(${x * 10}deg) rotateX(${y * -10}deg)`;
-      visualCard.style.transform = `translateZ(20px) rotateY(${x * 6}deg) rotateX(${y * -6}deg)`;
+      heroCard.style.transform = `rotateY(${x * 8}deg) rotateX(${y * -8}deg)`;
+      visualCard.style.transform = `translateZ(20px) rotateY(${x * 4}deg) rotateX(${y * -4}deg)`;
     });
 
     document.addEventListener('mouseout', () => {
       heroCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
       visualCard.style.transform = 'translateZ(0px) rotateY(0deg) rotateX(0deg)';
+    });
+
+    // Smooth scroll and button interactions
+    document.getElementById('explore-btn').addEventListener('click', () => {
+      document.getElementById('expertise').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Animate elements on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.feature-card, .project-card, .tool-badge').forEach(el => {
+      observer.observe(el);
     });
   </script>
 </body>
